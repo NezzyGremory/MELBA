@@ -1,7 +1,6 @@
-"""MELBA: a small business-data regression library."""
+"""MELBA: business-data regression and economic mathematics in Python."""
 
+from ._version import __version__
 from .model import MELBA
-
-__version__ = "0.2.0"
 
 __all__ = ["MELBA", "__version__"]

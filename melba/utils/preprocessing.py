@@ -27,6 +27,30 @@ class BusinessFeatureMap:
         ]
         return np.column_stack((standardized, *quadratic))
 
+    def term_inputs(self) -> list[tuple[int, ...]]:
+        """Return, for each mapped term, the input column indices it uses."""
+        if self.n_features_in_ is None:
+            raise RuntimeError("The feature map must be fitted before listing terms.")
+        count = self.n_features_in_
+        terms: list[tuple[int, ...]] = [(index,) for index in range(count)]
+        if self.quadratic_terms:
+            terms.extend(
+                (left, right) for left in range(count) for right in range(left, count)
+            )
+        return terms
+
+    def term_names(self, input_names: list[str] | tuple[str, ...]) -> list[str]:
+        """Name each mapped term, such as ``price``, ``price^2`` or ``price*promo``."""
+        names = []
+        for term in self.term_inputs():
+            if len(term) == 1:
+                names.append(input_names[term[0]])
+            elif term[0] == term[1]:
+                names.append(f"{input_names[term[0]]}^2")
+            else:
+                names.append(f"{input_names[term[0]]}*{input_names[term[1]]}")
+        return names
+
     def fit_transform(self, features: np.ndarray) -> np.ndarray:
         self.n_features_in_ = features.shape[1]
         with np.errstate(over="ignore", invalid="ignore"):

@@ -3,6 +3,9 @@ include LICENSE
 include docs/algorithm.md
 include docs/economics.md
 include docs/framework.md
+include docs/training.md
+include CHANGELOG.md
+recursive-include melba/datasets/data *.csv
 include notebooks/MELBA_demo.ipynb
 recursive-include examples *.py
 prune tests

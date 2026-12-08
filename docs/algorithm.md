@@ -1,4 +1,4 @@
-# MELBA 0.2.0 algorithm
+# MELBA 0.3.0 algorithm
 
 ## Model form
 
@@ -31,6 +31,8 @@ MELBA initializes the intercept at zero in standardized target space and the coe
 `∇J = Aᵀ clip(ŷ - t, -δ, δ) / n + λ [0, w]`.
 
 Each update subtracts the gradient multiplied by `learning_rate / B`, where `B = ||A||_F² / n + λ` and `||A||_F` is the Frobenius norm. Since this bounds the largest eigenvalue of `AᵀA/n`, `learning_rate` is restricted to `(0, 1]`. Training stops when the absolute objective change between updates is no greater than `tolerance`, or when `epochs` updates have run. `loss_history_`, `loss_`, `n_iter_`, and `converged_` record the outcome.
+
+This describes the default `solver="gd"`. The mini-batch `sgd` and `adam` solvers and early stopping are described in the [training guide](training.md).
 
 The Huber objective with L2 regularization is convex in the mapped coefficients. The polynomial feature map itself does not make predictions linear in the original input columns.
 

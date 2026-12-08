@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/NezzyGremory/MELBA/main/assets/melba-logo.png" alt="MELBA geometric red logo" width="280">
 </p>
 
-<h1 align="center">MELBA 0.2.0</h1>
+<h1 align="center">MELBA 0.3.0</h1>
 
 <p align="center">Business data regression and economic mathematics in Python.</p>
 
@@ -15,9 +15,9 @@
   <a href="https://pypi.org/project/melba/"><img src="https://img.shields.io/pypi/v/melba" alt="PyPI version"></a>
 </p>
 
-MELBA (Mathematical Economics Learning-Based Algorithm) combines a regression engine with a separate economic mathematics toolkit. The 0.2.0 source adds linear economic functions, analytical derivatives, bounded profit optimization, and price elasticity analysis.
+MELBA (Mathematical Economics Learning-Based Algorithm) combines a regression engine with a separate economic mathematics toolkit. Version 0.3.0 adds mini-batch SGD and Adam solvers, early stopping, cross-validation and grid search, model inspection, model saving, and a bundled 1,000-row synthetic sales dataset. See the [changelog](CHANGELOG.md).
 
-> **PyPI status:** Version 0.1.0 is currently published. Version 0.2.0 is not yet available from PyPI. The `pip install melba` command below installs the latest published version; install this 0.2.0 source checkout to use the new economics modules before publication.
+> **PyPI status:** Version 0.1.0 is currently published. Version 0.3.0 is not yet available from PyPI. The `pip install melba` command below installs the latest published version; install this source checkout to use the 0.2.0 economics modules and the 0.3.0 training tools before publication.
 
 ## Features
 
@@ -28,6 +28,15 @@ MELBA (Mathematical Economics Learning-Based Algorithm) combines a regression en
 - Standardized features, optional quadratic and pairwise feature expansion, Huber loss, L2 regularization, and full-batch gradient descent.
 - Evaluation metrics: MAE, MSE, RMSE, and R-squared.
 - Reproducible initialization through random_state.
+
+### Training and Model Selection
+
+- Three solvers: full-batch gradient descent (`gd`, default), mini-batch SGD with momentum (`sgd`), and mini-batch Adam (`adam`).
+- Early stopping on a held-out validation split, keeping the best weights.
+- `melba.model_selection`: `train_test_split`, `KFold`, `cross_validate`, and `GridSearchCV`.
+- Interpretation: named terms, `summary()`, `feature_importances_`, and `melba.inspection.permutation_importance`.
+- `save` / `MELBA.load` through a JSON model file (no pickle).
+- `melba.datasets.load_business_sales()`: 1,000 synthetic store-weeks with price, competitor price, promotion, store size, rating, holiday flag, and units sold.
 
 The model uses established regression techniques. MELBA makes no claim of algorithmic novelty or scientific superiority.
 
@@ -57,7 +66,7 @@ Or use the Python module form:
 python -m pip install --upgrade melba
 ~~~
 
-To use the 0.2.0 code from a local source checkout:
+To use the 0.3.0 code from a local source checkout:
 
 ~~~bash
 python -m pip install .
@@ -128,6 +137,32 @@ print("Price elasticity:", elasticity.elasticity, elasticity.category)
 
 All data and currency values are synthetic and illustrative; they are not company observations or evidence of real-world accuracy. The demand and supply curves are separate from the fitted regression. Predictions are not constrained to non-negative values, so check the quantity domain before using predictions in economic calculations.
 
+## Training on the Bundled Dataset
+
+~~~python
+from melba import MELBA
+from melba.datasets import load_business_sales
+from melba.model_selection import GridSearchCV, cross_validate, train_test_split
+
+X, y = load_business_sales(return_X_y=True)  # 1,000 synthetic rows
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=7)
+
+model = MELBA(solver="adam", epochs=300, early_stopping=True, random_state=7)
+model.fit(X_train, y_train)
+print(model.evaluate(X_test, y_test))
+print("stopped at epoch", model.n_iter_, "- kept epoch", model.best_iteration_)
+print(model.summary().head())
+
+scores = cross_validate(model, X_train, y_train, cv=5, random_state=7)
+search = GridSearchCV(model, {"l2_penalty": [0.0, 0.01, 0.1]}, cv=3).fit(X_train, y_train)
+print(scores["test_r2"].mean(), search.best_params_)
+
+model.save("melba_sales.json")
+restored = MELBA.load("melba_sales.json")
+~~~
+
+`examples/train_business_sales.py` runs the full workflow and ends by turning the fitted model's price response into a `DemandFunction` and its elasticity. Details are in the [training guide](docs/training.md).
+
 ## Main Formulas
 
 For price P and quantity Q, the linear functions use:
@@ -156,6 +191,7 @@ Run examples from a source checkout:
 python examples/basic_usage.py
 python examples/business_sales.py
 python examples/economic_functions.py
+python examples/train_business_sales.py
 ~~~
 
 Run the unit test suite:
@@ -174,4 +210,4 @@ python -m pytest
 - Profit optimization is bounded by the finite interval passed to the function; it does not claim an optimum outside those bounds.
 - Elasticity describes the supplied mathematical demand function and does not establish a causal price effect.
 
-MELBA is an inspectable learning and calculation tool, not a validated domain model for making business decisions. See the [framework guide](docs/framework.md), [algorithm guide](docs/algorithm.md), and [Economic Mathematics guide](docs/economics.md).
+MELBA is an inspectable learning and calculation tool, not a validated domain model for making business decisions. See the [framework guide](docs/framework.md), [algorithm guide](docs/algorithm.md), [training guide](docs/training.md), and [Economic Mathematics guide](docs/economics.md).
