@@ -15,9 +15,7 @@
   <a href="https://pypi.org/project/melba/"><img src="https://img.shields.io/pypi/v/melba" alt="PyPI version"></a>
 </p>
 
-MELBA (Mathematical Economics Learning-Based Algorithm) combines a regression engine with a separate economic mathematics toolkit. Version 0.3.0 adds mini-batch SGD and Adam solvers, early stopping, cross-validation and grid search, model inspection, model saving, and a bundled 1,000-row synthetic sales dataset. See the [changelog](CHANGELOG.md).
-
-> **PyPI status:** Version 0.1.0 is currently published. Version 0.3.0 is not yet available from PyPI. The `pip install melba` command below installs the latest published version; install this source checkout to use the 0.2.0 economics modules and the 0.3.0 training tools before publication.
+MELBA (Mathematical Economics Learning-Based Algorithm) combines a regression engine with a separate economic mathematics toolkit. Version 0.3.0 adds mini-batch SGD and Adam solvers, early stopping, cross-validation and grid search, model inspection, model saving, and a bundled 1,000-row synthetic sales dataset. See the [changelog](https://github.com/NezzyGremory/MELBA/blob/main/CHANGELOG.md).
 
 ## Features
 
@@ -66,7 +64,7 @@ Or use the Python module form:
 python -m pip install --upgrade melba
 ~~~
 
-To use the 0.3.0 code from a local source checkout:
+To install from a local source checkout:
 
 ~~~bash
 python -m pip install .
@@ -161,7 +159,7 @@ model.save("melba_sales.json")
 restored = MELBA.load("melba_sales.json")
 ~~~
 
-`examples/train_business_sales.py` runs the full workflow and ends by turning the fitted model's price response into a `DemandFunction` and its elasticity. Details are in the [training guide](docs/training.md).
+`examples/train_business_sales.py` runs the full workflow and ends by turning the fitted model's price response into a `DemandFunction` and its elasticity. Details are in the [training guide](https://github.com/NezzyGremory/MELBA/blob/main/docs/training.md).
 
 ## Main Formulas
 
@@ -210,4 +208,4 @@ python -m pytest
 - Profit optimization is bounded by the finite interval passed to the function; it does not claim an optimum outside those bounds.
 - Elasticity describes the supplied mathematical demand function and does not establish a causal price effect.
 
-MELBA is an inspectable learning and calculation tool, not a validated domain model for making business decisions. See the [framework guide](docs/framework.md), [algorithm guide](docs/algorithm.md), [training guide](docs/training.md), and [Economic Mathematics guide](docs/economics.md).
+MELBA is an inspectable learning and calculation tool, not a validated domain model for making business decisions. See the [framework guide](https://github.com/NezzyGremory/MELBA/blob/main/docs/framework.md), [algorithm guide](https://github.com/NezzyGremory/MELBA/blob/main/docs/algorithm.md), [training guide](https://github.com/NezzyGremory/MELBA/blob/main/docs/training.md), and [Economic Mathematics guide](https://github.com/NezzyGremory/MELBA/blob/main/docs/economics.md).
