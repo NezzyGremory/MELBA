@@ -25,7 +25,7 @@
 
 ---
 
-**MELBA** (Mathematical Economics Learning-Based Algorithm) pairs a regression engine with an economic mathematics toolkit. You fit a model on business data, then you can feed what it learned straight into demand, revenue, profit, and elasticity calculations. It depends only on NumPy and pandas..
+**MELBA** (Mathematical Economics Learning-Based Algorithm) pairs a regression engine with an economic mathematics toolkit. You fit a model on business data, then you can feed what it learned straight into demand, revenue, profit, and elasticity calculations. It depends only on NumPy and pandas.
 
 ## Installation
 
@@ -82,7 +82,7 @@ This is classical second-degree polynomial Huber regression. MELBA makes no clai
 | `"sgd"` | Shuffled mini-batches with heavy-ball momentum | You want fast epochs on larger tables. |
 | `"adam"` | Mini-batch Adam with per-coordinate step sizes | You want a strong default together with early stopping. |
 
-The race above runs the real GD,momentum,and Adam update rules on a small 2-D quadratic.
+The race above runs the real GD, momentum, and Adam update rules on a small 2-D quadratic.
 
 ## Early stopping
 
@@ -132,7 +132,7 @@ scenarios = typical.loc[typical.index.repeat(len(prices))].reset_index(drop=True
 scenarios["price"] = prices
 
 slope, intercept = np.polyfit(prices, model.predict(scenarios), 1)
-demand = DemandFunction(a=intercept, b=-slope).
+demand = DemandFunction(a=intercept, b=-slope)
 print(Elasticity.price_demand(demand, price=50.0).category)   # 'inelastic'
 ~~~
 
