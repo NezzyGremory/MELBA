@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1
+
+- Package author is now listed as Abdul Muhis.
+- New README with animated figures. No code changes.
+
 ## 0.3.0
 
 ### Added
