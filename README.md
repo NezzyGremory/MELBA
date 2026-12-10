@@ -132,7 +132,7 @@ scenarios = typical.loc[typical.index.repeat(len(prices))].reset_index(drop=True
 scenarios["price"] = prices
 
 slope, intercept = np.polyfit(prices, model.predict(scenarios), 1)
-demand = DemandFunction(a=intercept, b=-slope)
+demand = DemandFunction(a=intercept, b=-slope).
 print(Elasticity.price_demand(demand, price=50.0).category)   # 'inelastic'
 ~~~
 
