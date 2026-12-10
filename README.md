@@ -78,9 +78,9 @@ This is classical second-degree polynomial Huber regression. MELBA makes no clai
 
 | `solver` | Updates | Use it when |
 |---|---|---|
-| `"gd"` (default) | Full-batch gradient descent, step η/L | You want deterministic results that match 0.2.0 exactly |
-| `"sgd"` | Shuffled mini-batches with heavy-ball momentum | You want fast epochs on larger tables |
-| `"adam"` | Mini-batch Adam with per-coordinate step sizes | You want a strong default together with early stopping |
+| `"gd"` (default) | Full-batch gradient descent, step η/L | You want deterministic results that match 0.2.0 exactly. |
+| `"sgd"` | Shuffled mini-batches with heavy-ball momentum | You want fast epochs on larger tables. |
+| `"adam"` | Mini-batch Adam with per-coordinate step sizes | You want a strong default together with early stopping. |
 
 The race above runs the real GD, momentum, and Adam update rules on a small 2-D quadratic.
 
